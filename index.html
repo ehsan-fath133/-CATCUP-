@@ -90,13 +90,19 @@
         0 28px 60px -15px rgba(200, 150, 62, 0.14);
     }
 
-    /* Clean Frame for Exact CAT CAP Animated GIF Logo (Zero Tinting, Zero Overlays) */
-    .logo-presentation-card {
-      background: #ffffff;
-      border: 1px solid rgba(200, 150, 62, 0.32);
-      box-shadow:
-        0 24px 64px -16px rgba(15, 23, 42, 0.12),
-        0 8px 24px -6px rgba(200, 150, 62, 0.16);
+    /* Crisp Pixel-Art Logo Rendering with Transparent Background Support */
+    .pixel-art-logo {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      background: transparent !important;
+      object-fit: contain;
+    }
+
+    .hero-logo-stage {
+      background: transparent;
+      filter: drop-shadow(0 20px 34px rgba(15, 23, 42, 0.14));
     }
 
     /* Subtle Avatar Float Animation */
@@ -170,10 +176,15 @@
   <header id="navbar" class="sticky top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-900/[0.07] transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Studio Brand Mark -->
+        <!-- Studio Brand Mark (Official CAT CAP Logo) -->
         <a href="#hero" class="flex items-center gap-3.5 group">
-          <div class="w-10 h-10 rounded-xl bg-gold-tint border border-gold-border flex items-center justify-center shadow-sm group-hover:border-gold transition-colors">
-            <span class="font-display font-bold text-base text-gold-deep tracking-tight">CC</span>
+          <div class="w-11 h-11 rounded-xl bg-transparent flex items-center justify-center overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <img
+              src="catcap-logo.png"
+              alt="CAT CAP Official Logo"
+              data-catcap-logo
+              class="pixel-art-logo w-full h-full"
+            />
           </div>
           <div class="flex flex-col">
             <span class="font-display font-bold text-lg tracking-wider text-ink leading-none">CAT CAP</span>
@@ -186,6 +197,7 @@
           <a href="#hero" data-nav="hero" class="nav-link px-4 py-1.5 rounded-full text-sm font-semibold text-ink bg-white shadow-sm transition-all">Hero</a>
           <a href="#team" data-nav="team" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">Team</a>
           <a href="#about" data-nav="about" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">About</a>
+          <a href="#roblox-store" data-nav="roblox-store" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">Roblox Store</a>
           <a href="#community" data-nav="community" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">Community</a>
         </nav>
 
@@ -212,6 +224,7 @@
       <a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-ink bg-lightgray">Hero</a>
       <a href="#team" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">Meet Our Team (@ehsan_king133 &amp; @btapro2)</a>
       <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">About CAT CAP</a>
+      <a href="#roblox-store" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">Roblox Account &amp; Store</a>
       <a href="#community" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">Community Comments</a>
     </div>
   </header>
@@ -233,14 +246,31 @@
         <span class="font-mono text-xs tracking-[0.2em] uppercase text-ink-secondary font-medium">Roblox 3D Modeling &amp; Creative Design Studio</span>
       </div>
 
-      <!-- EXACT ORIGINAL CAT CAP ANIMATED GIF LOGO (LARGE, SHARP, UNMODIFIED) -->
-      <div class="w-full max-w-4xl mx-auto mb-9">
-        <div class="logo-presentation-card rounded-3xl p-2.5 sm:p-4">
+      <!-- OFFICIAL CAT CAP CAT-IN-A-CUP PIXEL-ART LOGO (LARGE, SHARP, TRANSPARENT BG) -->
+      <div class="w-full max-w-md sm:max-w-lg mx-auto mb-8 flex flex-col items-center">
+        <div class="hero-logo-stage w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 flex items-center justify-center">
           <img
-            src="http://googleusercontent.com/generated_animated_image/5104913792387652020"
-            alt="CAT CAP Animated Logo"
-            class="block w-full h-auto rounded-2xl select-none"
+            id="hero-official-logo"
+            src="catcap-logo.png"
+            alt="CAT CAP Official Cat-in-a-Cup Logo"
+            data-catcap-logo
+            class="pixel-art-logo w-full h-full select-none"
           />
+        </div>
+
+        <!-- Hidden file input + subtle prompt shown only if catcap-logo.png is not yet in the root folder -->
+        <input type="file" id="catcap-logo-file-input" accept="image/png,image/webp,image/gif,image/jpeg" class="hidden" />
+        <div id="logo-missing-banner" class="hidden mt-4 px-4 py-3 rounded-2xl bg-white/95 border border-gold-border shadow-sm text-center max-w-md">
+          <p class="text-xs text-ink-secondary leading-relaxed mb-2.5">
+            Place your uploaded image in the site root as <code class="font-mono text-[11px] bg-lightgray px-1.5 py-0.5 rounded text-ink">catcap-logo.png</code>, or select the image file now to preview it immediately:
+          </p>
+          <button
+            type="button"
+            id="select-logo-file-btn"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-charcoal hover:bg-slate-800 text-white font-mono text-xs font-semibold tracking-wide transition-all cursor-pointer"
+          >
+            <span>Select Uploaded Logo File</span>
+          </button>
         </div>
       </div>
 
@@ -297,7 +327,7 @@
       </div>
 
       <!-- 2-Column Creator Showcase Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7 lg:gap-8">
 
         <!-- MEMBER 1: @ehsan_king133 -->
         <div class="reveal-up tilt-card-wrapper">
@@ -373,76 +403,78 @@
           </article>
         </div>
 
-        <!-- MEMBER 2: @btapro2 -->
-        <div class="reveal-up tilt-card-wrapper" style="transition-delay: 120ms;">
-          <article data-tilt-card class="tilt-card studio-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group">
-            <!-- Top Meta Row -->
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-tint border border-gold-border text-gold-deep font-mono text-xs font-semibold tracking-wider">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-                Co-Founder &amp; Creative Dev
-              </span>
-              <span id="status-btapro2" class="font-mono text-xs text-ink-muted bg-lightgray border border-slate-900/[0.07] px-3 py-1 rounded-full">
-                Syncing Roblox Avatar...
-              </span>
-            </div>
-
-            <!-- 3D Avatar Presentation Stage (Bright Gallery Pedestal) -->
-            <div class="relative h-[340px] sm:h-[400px] w-full rounded-2xl bg-gradient-to-b from-[#F8F9FB] via-[#F1F3F7] to-[#E8ECF2] border border-slate-900/[0.07] flex items-center justify-center overflow-hidden mb-7">
-              <div class="absolute inset-0 studio-grid-light opacity-80"></div>
-              <div class="absolute top-0 inset-x-12 h-44 bg-gradient-to-b from-gold/15 to-transparent blur-2xl pointer-events-none"></div>
-
-              <!-- Loading Spinner -->
-              <div id="skeleton-btapro2" class="flex flex-col items-center gap-3 text-ink-muted z-10">
-                <div class="w-11 h-11 rounded-full border-2 border-gold/30 border-t-gold animate-spin"></div>
-                <span class="font-mono text-xs tracking-widest uppercase">Loading 3D Avatar</span>
+        <!-- MEMBER 3: Roblox User ID 7970779944 -->
+        <div class="reveal-up tilt-card-wrapper md:col-span-2 xl:col-span-1" style="transition-delay: 240ms;">
+          <article data-tilt-card class="tilt-card studio-card rounded-3xl p-6 sm:p-8 relative overflow-hidden group h-full flex flex-col justify-between">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-tint border border-gold-border text-gold-deep font-mono text-xs font-semibold tracking-wider">
+                  <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                  Creative Designer
+                </span>
+                <span id="status-7970779944" class="font-mono text-xs text-ink-muted bg-lightgray border border-slate-900/[0.07] px-3 py-1 rounded-full">
+                  ID // 7970779944
+                </span>
               </div>
 
-              <!-- Live High-Res Roblox Full-Body Avatar -->
-              <img
-                id="avatar-btapro2"
-                alt="@btapro2 Roblox 3D Avatar"
-                class="hidden relative z-10 h-[92%] w-auto object-contain drop-shadow-[0_20px_24px_rgba(15,23,42,0.22)] avatar-float-delayed transition-transform duration-500 group-hover:scale-105 select-none"
-              />
+              <!-- 3D Avatar Presentation Stage (Bright Gallery Pedestal) -->
+              <div class="relative h-[340px] sm:h-[380px] w-full rounded-2xl bg-gradient-to-b from-[#F8F9FB] via-[#F1F3F7] to-[#E8ECF2] border border-slate-900/[0.07] flex items-center justify-center overflow-hidden mb-7">
+                <div class="absolute inset-0 studio-grid-light opacity-80"></div>
+                <div class="absolute top-0 inset-x-12 h-44 bg-gradient-to-b from-gold/15 to-transparent blur-2xl pointer-events-none"></div>
 
-              <!-- 3D Floor Pedestal Ring -->
-              <div class="pedestal-ring-light absolute bottom-4 w-56 h-16 rounded-full pointer-events-none"></div>
-            </div>
-
-            <!-- Creator Details -->
-            <div class="space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h3 id="displayname-btapro2" class="font-display font-bold text-2xl sm:text-3xl text-ink">
-                    btapro2
-                  </h3>
-                  <p class="font-mono text-sm text-gold-deep font-semibold mt-0.5">@btapro2</p>
+                <!-- Loading Spinner -->
+                <div id="skeleton-7970779944" class="flex flex-col items-center gap-3 text-ink-muted z-10">
+                  <div class="w-11 h-11 rounded-full border-2 border-gold/30 border-t-gold animate-spin"></div>
+                  <span class="font-mono text-xs tracking-widest uppercase">Loading 3D Avatar</span>
                 </div>
 
-                <a
-                  id="profile-link-btapro2"
-                  href="https://www.roblox.com/search/users?keyword=btapro2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightgray hover:bg-charcoal text-ink hover:text-white border border-slate-900/10 text-xs font-mono font-semibold uppercase tracking-wider transition-all self-start sm:self-auto"
-                >
-                  <span>Roblox Profile</span>
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
-                  </svg>
-                </a>
+                <!-- Live High-Res Roblox Full-Body Avatar -->
+                <img
+                  id="avatar-7970779944"
+                  alt="Roblox User 7970779944 3D Avatar"
+                  class="hidden relative z-10 h-[92%] w-auto object-contain drop-shadow-[0_20px_24px_rgba(15,23,42,0.22)] avatar-float transition-transform duration-500 group-hover:scale-105 select-none"
+                />
+
+                <!-- 3D Floor Pedestal Ring -->
+                <div class="pedestal-ring-light absolute bottom-4 w-56 h-16 rounded-full pointer-events-none"></div>
               </div>
 
-              <p class="text-ink-secondary text-sm sm:text-base leading-relaxed">
-                Focuses on creative game development, character &amp; visual direction, interactive mechanics, and cohesive world experiences that elevate player immersion.
-              </p>
+              <!-- Creator Details -->
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <h3 id="displayname-7970779944" class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                      Syncing Creator...
+                    </h3>
+                    <p id="username-7970779944" class="font-mono text-sm text-gold-deep font-semibold mt-0.5">@7970779944</p>
+                  </div>
 
-              <!-- Specialty Tags -->
-              <div class="flex flex-wrap gap-2 pt-1">
-                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Creative Development</span>
-                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Character Design</span>
-                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">World Direction</span>
+                  <a
+                    id="profile-link-7970779944"
+                    href="https://www.roblox.com/users/7970779944/profile"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightgray hover:bg-charcoal text-ink hover:text-white border border-slate-900/10 text-xs font-mono font-semibold uppercase tracking-wider transition-all self-start sm:self-auto"
+                  >
+                    <span>Roblox Profile</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+                    </svg>
+                  </a>
+                </div>
+
+                <p class="text-ink-secondary text-sm sm:text-base leading-relaxed">
+                  Contributes stylized visual direction, custom asset refinement, and collaborative world-building across CAT CAP’s Roblox productions.
+                </p>
               </div>
+            </div>
+
+            <!-- Specialty Tags -->
+            <div class="flex flex-wrap gap-2 pt-5">
+              <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Visual Design</span>
+              <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">3D Concepts</span>
+              <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">World Building</span>
             </div>
           </article>
         </div>
@@ -617,6 +649,437 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- 3.5 ROBLOX ACCOUNT & STORE – OFFICIAL OAUTH 2.0 & OFFICIAL LINKS      -->
+  <!-- ===================================================================== -->
+  <section id="roblox-store" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-white border-t border-slate-900/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-gold-deep font-semibold mb-3">
+            <span class="w-6 h-px bg-gold"></span>
+            <span>Official Roblox Integration</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-tight">
+            Roblox Account &amp; Store
+          </h2>
+        </div>
+        <p class="text-ink-secondary text-sm sm:text-base max-w-md leading-relaxed">
+          Connect via official Roblox OpenID Connect (OAuth 2.0) and access official Roblox Robux and Premium upgrades safely.
+        </p>
+      </div>
+
+      <!-- 3-Card Responsive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+
+        <!-- =============================================================== -->
+        <!-- CARD 1: LOGIN WITH ROBLOX (OFFICIAL OAUTH 2.0 / OIDC)           -->
+        <!-- =============================================================== -->
+        <article class="reveal-up studio-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <!-- Card Top Badge & OAuth Status -->
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal text-white flex items-center justify-center shadow-md">
+                <!-- Official Roblox Tilted Square Mark -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5.45 2L2 18.55L18.55 22L22 5.45L5.45 2ZM13.73 14.42L9.58 13.55L10.45 9.4L14.6 10.27L13.73 14.42Z" />
+                </svg>
+              </div>
+              <span id="oauth-connection-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-lightgray border border-slate-900/[0.08] font-mono text-[11px] font-semibold text-ink-secondary">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                OAuth 2.0 / OIDC
+              </span>
+            </div>
+
+            <!-- UNAUTHENTICATED VIEW -->
+            <div id="roblox-auth-logged-out">
+              <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">01 // VERIFIED IDENTITY</div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-3">Roblox Account</h3>
+              <p class="text-ink-secondary text-sm leading-relaxed mb-6">
+                Sign in directly through Roblox’s official OpenID Connect authorization page. CAT CAP <strong class="text-ink font-semibold">never</strong> asks for your Roblox password, security cookies, or raw tokens.
+              </p>
+
+              <!-- Security Guarantees List -->
+              <ul class="space-y-2.5 text-xs text-ink-secondary mb-7 bg-offwhite border border-slate-900/[0.06] rounded-2xl p-4">
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Redirects to <code class="font-mono text-[11px] text-ink">apis.roblox.com/oauth/v1/authorize</code></span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Client secret &amp; HttpOnly session handled server-side</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>Read-only <code class="font-mono text-[11px] text-ink">openid profile</code> scope</span>
+                </li>
+              </ul>
+
+              <!-- Primary Login with Roblox Button -->
+              <button
+                id="login-roblox-btn"
+                type="button"
+                class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-charcoal hover:bg-slate-800 text-white font-semibold text-sm tracking-wide shadow-[0_12px_28px_-8px_rgba(15,23,42,0.32)] transition-all cursor-pointer"
+              >
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5.45 2L2 18.55L18.55 22L22 5.45L5.45 2ZM13.73 14.42L9.58 13.55L10.45 9.4L14.6 10.27L13.73 14.42Z" />
+                </svg>
+                <span>Login with Roblox</span>
+              </button>
+
+              <!-- Owner Backend OAuth Configuration Trigger -->
+              <div class="mt-3 text-center">
+                <button
+                  id="open-oauth-setup-btn"
+                  type="button"
+                  class="font-mono text-[11px] text-ink-muted hover:text-gold-deep underline underline-offset-4 transition-colors cursor-pointer"
+                >
+                  Configure OAuth Backend Endpoint (GitHub Pages Setup)
+                </button>
+              </div>
+            </div>
+
+            <!-- AUTHENTICATED VIEW (Shown after real backend OIDC session verification) -->
+            <div id="roblox-auth-logged-in" class="hidden">
+              <div class="font-mono text-xs text-emerald-700 font-semibold mb-1.5">01 // AUTHENTICATED SESSION</div>
+              <h3 class="font-display font-bold text-2xl text-ink mb-4">Connected Account</h3>
+
+              <div class="rounded-2xl bg-gradient-to-b from-offwhite to-lightgray border border-gold-border p-5 mb-6 flex items-center gap-4">
+                <img
+                  id="oauth-user-avatar"
+                  src="https://placehold.co/120x120/111827/DFB464?text=RBX"
+                  alt="Authenticated Roblox Avatar"
+                  class="w-16 h-16 rounded-2xl object-cover bg-white border border-slate-900/10 shadow-sm shrink-0"
+                />
+                <div class="min-w-0">
+                  <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[10px] font-semibold mb-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Verified via Roblox OIDC
+                  </div>
+                  <h4 id="oauth-user-displayname" class="font-display font-bold text-lg text-ink truncate">
+                    Roblox Player
+                  </h4>
+                  <p id="oauth-user-username" class="font-mono text-xs text-gold-deep font-semibold truncate">
+                    @username
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a
+                  id="oauth-user-profile-link"
+                  href="https://www.roblox.com/home"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-lightgray hover:bg-gold-tint border border-slate-900/10 text-ink text-xs font-mono font-semibold uppercase tracking-wider transition-all"
+                >
+                  <span>My Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+                  </svg>
+                </a>
+                <button
+                  id="logout-roblox-btn"
+                  type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-charcoal hover:bg-red-700 text-white text-xs font-mono font-semibold uppercase tracking-wider transition-all cursor-pointer"
+                >
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Honest GitHub Pages Architecture Footer Note -->
+          <div class="mt-6 pt-4 border-t border-slate-900/[0.07]">
+            <p class="text-[11px] text-ink-muted leading-relaxed">
+              <strong class="text-ink font-semibold">Hosting Architecture:</strong> GitHub Pages serves this static frontend over HTTPS, while OAuth token exchange &amp; <code class="font-mono text-[10px]">ROBLOX_CLIENT_SECRET</code> run on a dedicated serverless backend (Cloudflare Workers / Vercel / Render).
+            </p>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- CARD 2: BUY ROBUX (OFFICIAL ROBLOX REDIRECT)                    -->
+        <!-- =============================================================== -->
+        <article class="reveal-up studio-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-white via-white to-gold-tint/45 border-gold-border relative overflow-hidden" style="transition-delay: 100ms;">
+          <div>
+            <!-- Top Emblem & Official Badge -->
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep shadow-sm">
+                <!-- Hexagonal Robux Coin Emblem SVG -->
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                  <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2" />
+                  <rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1" fill="currentColor" stroke="none" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-tint border border-gold-border font-mono text-[11px] font-semibold text-gold-deep">
+                Official Storefront
+              </span>
+            </div>
+
+            <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">02 // VIRTUAL CURRENCY</div>
+            <h3 class="font-display font-bold text-2xl text-ink mb-3">Buy Robux</h3>
+            <p class="text-ink-secondary text-sm leading-relaxed mb-6">
+              Top up your Robux balance to unlock avatar accessories, developer game passes, and exclusive experiences across Roblox.
+            </p>
+
+            <!-- Visual Robux Showcase Banner -->
+            <div class="rounded-2xl bg-charcoal text-white p-5 mb-6 relative overflow-hidden border border-slate-800">
+              <div class="pointer-events-none absolute -right-8 -top-8 w-28 h-28 rounded-full bg-gold/25 blur-2xl"></div>
+              <div class="flex items-center gap-4 relative z-10">
+                <div class="w-12 h-12 rounded-xl bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light shrink-0">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7 12 2" />
+                    <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" fill="currentColor" stroke="none" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] uppercase tracking-wider text-gold-light">Direct Official Checkout</div>
+                  <div class="font-display font-bold text-base text-white mt-0.5">roblox.com/upgrades/robux</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <a
+              href="https://www.roblox.com/upgrades/robux"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-gold hover:bg-gold-deep text-white font-semibold text-sm tracking-wide shadow-[0_12px_28px_-8px_rgba(200,150,62,0.48)] transition-all"
+            >
+              <span>Buy Robux</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+              </svg>
+            </a>
+
+            <p class="text-[11px] text-ink-muted text-center leading-relaxed pt-2 border-t border-slate-900/[0.07]">
+              All Robux transactions occur exclusively on Roblox’s official website. CAT CAP never processes payments.
+            </p>
+          </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- CARD 3: ROBLOX PREMIUM (OFFICIAL MEMBERSHIP REDIRECT)           -->
+        <!-- =============================================================== -->
+        <article class="reveal-up studio-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden" style="transition-delay: 200ms;">
+          <div>
+            <!-- Top Emblem & Membership Badge -->
+            <div class="flex items-center justify-between gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal text-gold-light border border-slate-800 flex items-center justify-center shadow-sm">
+                <!-- Roblox Premium Emblem SVG -->
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M5.45 2L2 18.55L18.55 22L22 5.45L5.45 2ZM13.73 14.42L9.58 13.55L10.45 9.4L14.6 10.27L13.73 14.42Z" />
+                </svg>
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-charcoal text-gold-light font-mono text-[11px] font-semibold">
+                Official Membership
+              </span>
+            </div>
+
+            <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">03 // CREATOR &amp; PLAYER PERKS</div>
+            <h3 class="font-display font-bold text-2xl text-ink mb-3">Roblox Premium</h3>
+            <p class="text-ink-secondary text-sm leading-relaxed mb-5">
+              Upgrade your Roblox experience with recurring monthly Robux, marketplace trading privileges, and exclusive creator benefits.
+            </p>
+
+            <!-- Official Premium Benefits List -->
+            <ul class="space-y-3 text-xs sm:text-sm text-ink-secondary mb-7">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span><strong class="text-ink font-semibold">Monthly Robux Stipend</strong> deposited directly to your account</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span><strong class="text-ink font-semibold">10% Bonus Robux</strong> whenever you purchase Robux packages</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span><strong class="text-ink font-semibold">Item Trading &amp; Marketplace</strong> access to trade limiteds and publish items</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-md bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep shrink-0 mt-0.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span><strong class="text-ink font-semibold">Exclusive In-Experience Perks</strong>, levels, and bonus gear</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-4">
+            <a
+              href="https://www.roblox.com/premium"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-charcoal hover:bg-slate-800 text-white font-semibold text-sm tracking-wide shadow-[0_12px_28px_-8px_rgba(15,23,42,0.3)] transition-all"
+            >
+              <span>Get Roblox Premium</span>
+              <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+              </svg>
+            </a>
+
+            <p class="text-[11px] text-ink-muted text-center leading-relaxed pt-2 border-t border-slate-900/[0.07]">
+              Redirects directly to <span class="font-mono text-ink">roblox.com/premium</span> for official subscription management.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- OAUTH BACKEND SETUP MODAL (TRANSPARENT GITHUB PAGES ARCHITECTURE)     -->
+  <!-- ===================================================================== -->
+  <div id="oauth-setup-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-900/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-900/10 pb-4 mb-5">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-gold-deep font-semibold">GitHub Pages + Serverless OAuth 2.0</span>
+          <h3 class="font-display font-bold text-2xl text-ink mt-1">Connect Roblox OAuth Backend</h3>
+        </div>
+        <button id="close-oauth-setup-btn" type="button" aria-label="Close Modal" class="p-2 rounded-xl bg-lightgray hover:bg-slate-200 text-ink transition-colors cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-ink-secondary">
+        <p>
+          Because <strong class="text-ink">GitHub Pages</strong> hosts static HTML/JS only, storing <code class="font-mono text-xs bg-lightgray px-1.5 py-0.5 rounded text-ink">ROBLOX_CLIENT_SECRET</code> in frontend code would expose your OAuth app credentials. To enable live Roblox OAuth 2.0 login:
+        </p>
+
+        <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-ink">
+          <li>Register an OAuth 2.0 App in the <strong>Roblox Creator Dashboard</strong> with scope <code class="font-mono text-xs bg-lightgray px-1 rounded">openid profile</code>.</li>
+          <li>Deploy the lightweight serverless OAuth handler below on <strong>Cloudflare Workers</strong>, <strong>Vercel</strong>, or <strong>Render</strong> (HTTPS).</li>
+          <li>Enter your public <strong class="text-ink">Roblox Client ID</strong> and <strong class="text-ink">Backend Base URL</strong> below so <span class="font-semibold">Login with Roblox</span> redirects straight to <code class="font-mono text-xs">https://apis.roblox.com/oauth/v1/authorize</code>.</li>
+        </ol>
+
+        <!-- Configuration Form -->
+        <form id="oauth-config-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-offwhite border border-slate-900/10 rounded-2xl p-4">
+          <div>
+            <label for="cfg-client-id" class="block font-mono text-xs font-semibold text-ink mb-1.5">Public Roblox OAuth Client ID</label>
+            <input
+              type="text"
+              id="cfg-client-id"
+              placeholder="e.g. 1234567890123456789"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-900/15 text-ink text-xs font-mono focus:outline-none focus:border-gold"
+            />
+          </div>
+          <div>
+            <label for="cfg-backend-url" class="block font-mono text-xs font-semibold text-ink mb-1.5">Serverless Backend URL (HTTPS)</label>
+            <input
+              type="url"
+              id="cfg-backend-url"
+              placeholder="https://catcap-auth.your-worker.workers.dev"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-900/15 text-ink text-xs font-mono focus:outline-none focus:border-gold"
+            />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" id="clear-oauth-config-btn" class="font-mono text-xs text-red-600 hover:underline cursor-pointer">
+              Reset Configuration
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-slate-800 text-white font-semibold text-xs tracking-wide transition-all cursor-pointer">
+              Save &amp; Enable Live OAuth Redirect
+            </button>
+          </div>
+        </form>
+
+        <!-- Ready-to-Deploy Cloudflare Worker Reference -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-xs font-semibold text-ink">Cloudflare Worker Backend Reference (Keeps Client Secret Safe)</span>
+            <button type="button" id="copy-worker-code-btn" class="font-mono text-xs text-gold-deep hover:underline cursor-pointer">
+              Copy Worker Code
+            </button>
+          </div>
+          <pre id="worker-code-snippet" class="bg-charcoal text-slate-200 rounded-2xl p-4 text-[11px] font-mono overflow-x-auto leading-relaxed">export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = env.FRONTEND_ORIGIN; // e.g. "https://yourusername.github.io"
+    const cors = {
+      "Access-Control-Allow-Origin": origin,
+      "Access-Control-Allow-Credentials": "true",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    };
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+
+    // 1. OAuth Callback: Exchange code for tokens server-side
+    if (url.pathname === "/api/auth/roblox/callback") {
+      const code = url.searchParams.get("code");
+      const tokenRes = await fetch("https://apis.roblox.com/oauth/v1/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({
+          client_id: env.ROBLOX_CLIENT_ID,
+          client_secret: env.ROBLOX_CLIENT_SECRET,
+          grant_type: "authorization_code",
+          code
+        })
+      });
+      const tokens = await tokenRes.json();
+      const userRes = await fetch("https://apis.roblox.com/oauth/v1/userinfo", {
+        headers: { Authorization: `Bearer ${tokens.access_token}` }
+      });
+      const user = await userRes.json();
+      // Sign user payload into an HttpOnly; Secure; SameSite=None session cookie
+      const sessionCookie = await env.signSession(user);
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `${origin}/#roblox-store`,
+          "Set-Cookie": `catcap_rbx=${sessionCookie}; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=86400`
+        }
+      });
+    }
+
+    // 2. Return authenticated user profile from HttpOnly cookie
+    if (url.pathname === "/api/auth/roblox/me") {
+      const user = await env.verifySessionCookie(request.headers.get("Cookie"));
+      return Response.json({ authenticated: !!user, user }, { headers: cors });
+    }
+
+    // 3. Logout & clear HttpOnly session cookie
+    if (url.pathname === "/api/auth/roblox/logout" && request.method === "POST") {
+      return Response.json({ ok: true }, {
+        headers: {
+          ...cors,
+          "Set-Cookie": "catcap_rbx=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0"
+        }
+      });
+    }
+    return new Response("Not Found", { status: 404, headers: cors });
+  }
+};</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- 4. COMMUNITY COMMENTS SECTION – PERSISTENT LOCALSTORAGE GUESTBOOK     -->
   <!-- ===================================================================== -->
   <section id="community" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-lightgray border-t border-slate-900/[0.06]">
@@ -751,10 +1214,15 @@
   <!-- ===================================================================== -->
   <footer class="bg-charcoal text-white border-t border-slate-800 py-16 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-      <!-- Brand Identity -->
+      <!-- Brand Identity (Official CAT CAP Logo) -->
       <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-        <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light font-display font-bold text-lg">
-          CC
+        <div class="w-12 h-12 rounded-xl bg-transparent flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="catcap-logo.png"
+            alt="CAT CAP Official Logo"
+            data-catcap-logo
+            class="pixel-art-logo w-full h-full"
+          />
         </div>
         <div>
           <div class="font-display font-bold text-xl tracking-wider text-white">CAT CAP</div>
@@ -767,6 +1235,7 @@
         <a href="#hero" class="hover:text-gold-light transition-colors">Hero</a>
         <a href="#team" class="hover:text-gold-light transition-colors">Team</a>
         <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+        <a href="#roblox-store" class="hover:text-gold-light transition-colors">Roblox Store</a>
         <a href="#community" class="hover:text-gold-light transition-colors">Community</a>
       </div>
 
@@ -794,9 +1263,99 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       // -------------------------------------------------------------------
+      // 0. OFFICIAL CAT CAP LOGO LOADER (EXACT IMAGE, ZERO MODIFICATION)
+      // -------------------------------------------------------------------
+      const LOGO_STORAGE_KEY = 'catcap_official_logo_dataurl_v1';
+      const LOGO_CANDIDATE_PATHS = [
+        'catcap-logo.png',
+        './catcap-logo.png',
+        'logo.png',
+        'catcap-logo.webp',
+        'catcap-logo.gif'
+      ];
+
+      function applyLogoSrc(src) {
+        const logoImgs = document.querySelectorAll('[data-catcap-logo]');
+        const missingBanner = document.getElementById('logo-missing-banner');
+        logoImgs.forEach((img) => {
+          img.src = src;
+        });
+        if (missingBanner) {
+          missingBanner.classList.add('hidden');
+        }
+      }
+
+      function initOfficialLogo() {
+        const logoImgs = document.querySelectorAll('[data-catcap-logo]');
+        const missingBanner = document.getElementById('logo-missing-banner');
+        const fileInput = document.getElementById('catcap-logo-file-input');
+        const selectBtn = document.getElementById('select-logo-file-btn');
+
+        // 1. Check if the user previously selected their uploaded file locally
+        try {
+          const savedDataUrl = window.localStorage.getItem(LOGO_STORAGE_KEY);
+          if (savedDataUrl && savedDataUrl.startsWith('data:image/')) {
+            applyLogoSrc(savedDataUrl);
+          }
+        } catch (_) {
+          // Proceed with repository file probing
+        }
+
+        // 2. Probe standard repository filenames (catcap-logo.png, logo.png, etc.)
+        let candidateIndex = 0;
+        const heroImg = document.getElementById('hero-official-logo');
+
+        if (heroImg && !heroImg.src.startsWith('data:image/')) {
+          heroImg.addEventListener('error', function onLogoError() {
+            candidateIndex += 1;
+            if (candidateIndex < LOGO_CANDIDATE_PATHS.length) {
+              const nextSrc = LOGO_CANDIDATE_PATHS[candidateIndex];
+              logoImgs.forEach((img) => {
+                img.src = nextSrc;
+              });
+            } else {
+              heroImg.removeEventListener('error', onLogoError);
+              if (missingBanner) {
+                missingBanner.classList.remove('hidden');
+              }
+            }
+          });
+
+          heroImg.addEventListener('load', () => {
+            if (missingBanner) {
+              missingBanner.classList.add('hidden');
+            }
+          });
+        }
+
+        // 3. Allow direct selection of the exact uploaded image file if not yet in repo root
+        if (selectBtn && fileInput) {
+          selectBtn.addEventListener('click', () => fileInput.click());
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const dataUrl = ev.target && ev.target.result;
+              if (typeof dataUrl === 'string') {
+                try {
+                  window.localStorage.setItem(LOGO_STORAGE_KEY, dataUrl);
+                } catch (_) {
+                  // Ignore storage quota issues
+                }
+                applyLogoSrc(dataUrl);
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+      }
+
+      // -------------------------------------------------------------------
       // 1. LIVE ROBLOX AVATAR & PROFILE FETCHER (@ehsan_king133 & @btapro2)
       // -------------------------------------------------------------------
       const TARGET_USERS = ['ehsan_king133', 'btapro2'];
+      const EXTRA_USER_IDS = [7970779944];
 
       async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8000) {
         const controller = new AbortController();
@@ -887,9 +1446,33 @@
         return [];
       }
 
+      async function resolveRobloxUserById(userId) {
+        const endpoints = [
+          `https://users.roproxy.com/v1/users/${userId}`,
+          `https://users.roblox.com/v1/users/${userId}`,
+          `https://corsproxy.io/?${encodeURIComponent(`https://users.roblox.com/v1/users/${userId}`)}`
+        ];
+
+        for (const url of endpoints) {
+          try {
+            const data = await fetchJsonWithTimeout(url);
+            if (data && data.id && data.name) {
+              return data;
+            }
+          } catch (_) {
+            // Try next mirror
+          }
+        }
+        return null;
+      }
+
       async function loadTeamAvatars() {
         try {
-          const users = await resolveRobloxUsers(TARGET_USERS);
+          const [users, extraUsers] = await Promise.all([
+            resolveRobloxUsers(TARGET_USERS),
+            Promise.all(EXTRA_USER_IDS.map((id) => resolveRobloxUserById(id)))
+          ]);
+
           const userMap = {};
           users.forEach((u) => {
             if (u && u.name) {
@@ -897,7 +1480,17 @@
             }
           });
 
-          const validIds = Object.values(userMap).map((u) => u.id).filter(Boolean);
+          const resolvedExtraMap = {};
+          extraUsers.forEach((u) => {
+            if (u && u.id) {
+              resolvedExtraMap[u.id] = u;
+            }
+          });
+
+          const validIds = [
+            ...Object.values(userMap).map((u) => u.id).filter(Boolean),
+            ...EXTRA_USER_IDS
+          ];
           let thumbMap = {};
 
           if (validIds.length > 0) {
@@ -958,6 +1551,62 @@
                   </div>
                 `;
               }
+            }
+          });
+
+          // Render third team member resolved by Roblox User ID (7970779944)
+          EXTRA_USER_IDS.forEach((userId) => {
+            const userObj = resolvedExtraMap[userId];
+            const imgEl = document.getElementById(`avatar-${userId}`);
+            const skeletonEl = document.getElementById(`skeleton-${userId}`);
+            const statusEl = document.getElementById(`status-${userId}`);
+            const displayEl = document.getElementById(`displayname-${userId}`);
+            const usernameEl = document.getElementById(`username-${userId}`);
+            const profileLinkEl = document.getElementById(`profile-link-${userId}`);
+
+            if (profileLinkEl) {
+              profileLinkEl.href = `https://www.roblox.com/users/${userId}/profile`;
+            }
+
+            if (userObj && userObj.name) {
+              if (displayEl) {
+                displayEl.textContent = userObj.displayName || userObj.name;
+              }
+              if (usernameEl) {
+                usernameEl.textContent = `@${userObj.name}`;
+              }
+              if (imgEl) {
+                imgEl.alt = `@${userObj.name} Roblox 3D Avatar`;
+              }
+              if (statusEl) {
+                statusEl.textContent = `ID // ${userId}`;
+                statusEl.classList.add('text-gold-deep', 'font-semibold');
+              }
+            } else {
+              if (displayEl) {
+                displayEl.textContent = `Roblox Creator`;
+              }
+              if (usernameEl) {
+                usernameEl.textContent = `User #${userId}`;
+              }
+            }
+
+            const avatarUrl =
+              thumbMap[userId] ||
+              `https://www.roblox.com/avatar-thumbnail/image?userId=${userId}&width=720&height=720&format=png`;
+
+            if (imgEl) {
+              imgEl.onload = () => {
+                if (skeletonEl) skeletonEl.classList.add('hidden');
+                imgEl.classList.remove('hidden');
+              };
+              imgEl.onerror = () => {
+                if (skeletonEl) {
+                  const label = userObj && userObj.name ? `@${userObj.name}` : `ID ${userId}`;
+                  skeletonEl.innerHTML = `<span class="font-mono text-xs text-gold-deep">${label}</span>`;
+                }
+              };
+              imgEl.src = avatarUrl;
             }
           });
         } catch (error) {
@@ -1295,11 +1944,233 @@
         }
       }
 
+      // -------------------------------------------------------------------
+      // 5. OFFICIAL ROBLOX OAUTH 2.0 / OIDC CLIENT FLOW & SESSION SYNC
+      //    (Client Secret stays strictly on the serverless backend)
+      // -------------------------------------------------------------------
+      const OAUTH_CFG_KEY = 'catcap_roblox_oauth_config_v1';
+      const ROBLOX_OAUTH_DEFAULTS = {
+        authorizationEndpoint: 'https://apis.roblox.com/oauth/v1/authorize',
+        clientId: '',       // Set your public Roblox OAuth Client ID or configure via UI
+        backendBaseUrl: ''  // Set your HTTPS serverless backend URL (Cloudflare Workers / Vercel / Render)
+      };
+
+      function getOAuthConfig() {
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(OAUTH_CFG_KEY) || '{}');
+          return {
+            authorizationEndpoint: ROBLOX_OAUTH_DEFAULTS.authorizationEndpoint,
+            clientId: (saved.clientId || ROBLOX_OAUTH_DEFAULTS.clientId || '').trim(),
+            backendBaseUrl: (saved.backendBaseUrl || ROBLOX_OAUTH_DEFAULTS.backendBaseUrl || '').trim().replace(/\/+$/, '')
+          };
+        } catch (_) {
+          return { ...ROBLOX_OAUTH_DEFAULTS };
+        }
+      }
+
+      function generateOAuthStateNonce() {
+        const bytes = new Uint8Array(24);
+        window.crypto.getRandomValues(bytes);
+        return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function renderRobloxAuthState(user) {
+        const loggedOutEl = document.getElementById('roblox-auth-logged-out');
+        const loggedInEl = document.getElementById('roblox-auth-logged-in');
+        const pillEl = document.getElementById('oauth-connection-pill');
+        const avatarEl = document.getElementById('oauth-user-avatar');
+        const displayEl = document.getElementById('oauth-user-displayname');
+        const usernameEl = document.getElementById('oauth-user-username');
+        const profileLinkEl = document.getElementById('oauth-user-profile-link');
+
+        if (!loggedOutEl || !loggedInEl) return;
+
+        if (user && (user.preferred_username || user.name || user.sub)) {
+          const username = user.preferred_username || user.nickname || user.name || 'roblox_user';
+          const displayName = user.name || username;
+          const userId = user.sub || '';
+
+          if (displayEl) displayEl.textContent = displayName;
+          if (usernameEl) usernameEl.textContent = `@${username}`;
+          if (avatarEl) {
+            avatarEl.src =
+              user.picture ||
+              (userId
+                ? `https://www.roblox.com/headshot-thumbnail/image?userId=${encodeURIComponent(userId)}&width=150&height=150&format=png`
+                : 'https://placehold.co/120x120/111827/DFB464?text=RBX');
+          }
+          if (profileLinkEl && userId) {
+            profileLinkEl.href = `https://www.roblox.com/users/${encodeURIComponent(userId)}/profile`;
+          }
+          if (pillEl) {
+            pillEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Connected`;
+          }
+
+          loggedOutEl.classList.add('hidden');
+          loggedInEl.classList.remove('hidden');
+        } else {
+          if (pillEl) {
+            pillEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-gold"></span> OAuth 2.0 / OIDC`;
+          }
+          loggedInEl.classList.add('hidden');
+          loggedOutEl.classList.remove('hidden');
+        }
+      }
+
+      async function checkRobloxBackendSession() {
+        const cfg = getOAuthConfig();
+        if (!cfg.backendBaseUrl) {
+          renderRobloxAuthState(null);
+          return;
+        }
+        try {
+          const res = await fetch(`${cfg.backendBaseUrl}/api/auth/roblox/me`, {
+            method: 'GET',
+            credentials: 'include',
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) {
+            renderRobloxAuthState(null);
+            return;
+          }
+          const data = await res.json();
+          if (data && data.authenticated && data.user) {
+            renderRobloxAuthState(data.user);
+          } else {
+            renderRobloxAuthState(null);
+          }
+        } catch (_) {
+          renderRobloxAuthState(null);
+        }
+      }
+
+      function initRobloxOAuthStore() {
+        const loginBtn = document.getElementById('login-roblox-btn');
+        const logoutBtn = document.getElementById('logout-roblox-btn');
+        const openSetupBtn = document.getElementById('open-oauth-setup-btn');
+        const closeSetupBtn = document.getElementById('close-oauth-setup-btn');
+        const setupModal = document.getElementById('oauth-setup-modal');
+        const configForm = document.getElementById('oauth-config-form');
+        const clientIdInput = document.getElementById('cfg-client-id');
+        const backendUrlInput = document.getElementById('cfg-backend-url');
+        const clearCfgBtn = document.getElementById('clear-oauth-config-btn');
+        const copyWorkerBtn = document.getElementById('copy-worker-code-btn');
+        const workerSnippetEl = document.getElementById('worker-code-snippet');
+
+        function openModal() {
+          const cfg = getOAuthConfig();
+          if (clientIdInput) clientIdInput.value = cfg.clientId;
+          if (backendUrlInput) backendUrlInput.value = cfg.backendBaseUrl;
+          if (setupModal) setupModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+          if (setupModal) setupModal.classList.add('hidden');
+        }
+
+        if (openSetupBtn) openSetupBtn.addEventListener('click', openModal);
+        if (closeSetupBtn) closeSetupBtn.addEventListener('click', closeModal);
+        if (setupModal) {
+          setupModal.addEventListener('click', (e) => {
+            if (e.target === setupModal) closeModal();
+          });
+        }
+
+        if (configForm) {
+          configForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const clientId = (clientIdInput ? clientIdInput.value : '').trim();
+            const backendBaseUrl = (backendUrlInput ? backendUrlInput.value : '').trim().replace(/\/+$/, '');
+            window.localStorage.setItem(
+              OAUTH_CFG_KEY,
+              JSON.stringify({ clientId, backendBaseUrl })
+            );
+            closeModal();
+            checkRobloxBackendSession();
+          });
+        }
+
+        if (clearCfgBtn) {
+          clearCfgBtn.addEventListener('click', () => {
+            window.localStorage.removeItem(OAUTH_CFG_KEY);
+            if (clientIdInput) clientIdInput.value = '';
+            if (backendUrlInput) backendUrlInput.value = '';
+            renderRobloxAuthState(null);
+          });
+        }
+
+        if (copyWorkerBtn && workerSnippetEl) {
+          copyWorkerBtn.addEventListener('click', () => {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = workerSnippetEl.textContent || '';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            copyWorkerBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyWorkerBtn.textContent = 'Copy Worker Code';
+            }, 2000);
+          });
+        }
+
+        // Redirect directly to official Roblox OAuth 2.0 / OIDC authorization endpoint
+        if (loginBtn) {
+          loginBtn.addEventListener('click', () => {
+            const cfg = getOAuthConfig();
+            if (!cfg.clientId || !cfg.backendBaseUrl) {
+              openModal();
+              return;
+            }
+
+            const stateNonce = generateOAuthStateNonce();
+            try {
+              window.sessionStorage.setItem('catcap_rbx_oauth_state', stateNonce);
+            } catch (_) {
+              // Ignore storage restriction if any
+            }
+
+            const redirectUri = `${cfg.backendBaseUrl}/api/auth/roblox/callback`;
+            const authParams = new URLSearchParams({
+              client_id: cfg.clientId,
+              redirect_uri: redirectUri,
+              scope: 'openid profile',
+              response_type: 'code',
+              state: stateNonce
+            });
+
+            window.location.assign(`${cfg.authorizationEndpoint}?${authParams.toString()}`);
+          });
+        }
+
+        // Server-side HttpOnly cookie logout
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', async () => {
+            const cfg = getOAuthConfig();
+            if (cfg.backendBaseUrl) {
+              try {
+                await fetch(`${cfg.backendBaseUrl}/api/auth/roblox/logout`, {
+                  method: 'POST',
+                  credentials: 'include'
+                });
+              } catch (_) {
+                // Proceed to clear UI state
+              }
+            }
+            renderRobloxAuthState(null);
+          });
+        }
+
+        checkRobloxBackendSession();
+      }
+
       // Initialize everything on DOM ready
       window.addEventListener('DOMContentLoaded', () => {
+        initOfficialLogo();
         initScrollAndNav();
         initTiltCards();
         loadTeamAvatars();
+        initRobloxOAuthStore();
         renderComments();
         initCommentForm();
       });
