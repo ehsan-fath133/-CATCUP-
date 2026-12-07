@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT CAP — Creativity Beyond Limits | Roblox Creative Studio</title>
+  <meta name="description" content="CAT CAP is a premier Roblox creative studio specializing in 3D modeling, game asset design, character & environment architecture, and bespoke interactive worlds." />
+
+  <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            offwhite: '#FAFAFA',
+            lightgray: '#F4F5F7',
+            ink: {
+              DEFAULT: '#0F172A',
+              secondary: '#475569',
+              muted: '#64748B'
+            },
+            charcoal: '#111827',
+            gold: {
+              DEFAULT: '#C8963E',
+              deep: '#B48228',
+              light: '#DFB464',
+              tint: '#FBF6EC',
+              border: 'rgba(200, 150, 62, 0.28)'
+            }
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-offwhite: #fafafa;
+      --bg-lightgray: #f4f5f7;
+      --ink-primary: #0f172a;
+      --gold-accent: #c8963e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-offwhite);
+      color: var(--ink-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Studio Grid (Light Theme) */
+    .studio-grid-light {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 45%, transparent 100%);
+    }
+
+    /* Crisp White Elevated Studio Cards */
+    .studio-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 4px 20px -2px rgba(15, 23, 42, 0.04),
+        0 20px 44px -16px rgba(15, 23, 42, 0.07);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .studio-card:hover {
+      border-color: rgba(200, 150, 62, 0.45);
+      box-shadow:
+        0 10px 28px -4px rgba(15, 23, 42, 0.06),
+        0 28px 60px -15px rgba(200, 150, 62, 0.14);
+    }
+
+    /* Clean Frame for Exact CAT CAP Animated GIF Logo (Zero Tinting, Zero Overlays) */
+    .logo-presentation-card {
+      background: #ffffff;
+      border: 1px solid rgba(200, 150, 62, 0.32);
+      box-shadow:
+        0 24px 64px -16px rgba(15, 23, 42, 0.12),
+        0 8px 24px -6px rgba(200, 150, 62, 0.16);
+    }
+
+    /* Subtle Avatar Float Animation */
+    @keyframes avatarFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    .avatar-float {
+      animation: avatarFloat 5.4s ease-in-out infinite;
+    }
+
+    .avatar-float-delayed {
+      animation: avatarFloat 6s ease-in-out 1.2s infinite;
+    }
+
+    /* 3D Card Tilt Perspective */
+    .tilt-card-wrapper {
+      perspective: 1200px;
+    }
+
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 3D Stage Pedestal Ring */
+    .pedestal-ring-light {
+      background: radial-gradient(ellipse at center, rgba(200, 150, 62, 0.24) 0%, rgba(200, 150, 62, 0.06) 55%, transparent 76%);
+      border: 1px solid rgba(200, 150, 62, 0.32);
+      transform: rotateX(72deg);
+    }
+
+    /* Scroll Reveal for Lower Sections Only (Hero is 100% Immediate) */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4f5f7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #c8963e;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-ink">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY GLASSMORPHIC LIGHT NAVIGATION BAR                              -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="sticky top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-xl border-b border-slate-900/[0.07] transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Studio Brand Mark -->
+        <a href="#hero" class="flex items-center gap-3.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gold-tint border border-gold-border flex items-center justify-center shadow-sm group-hover:border-gold transition-colors">
+            <span class="font-display font-bold text-base text-gold-deep tracking-tight">CC</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-lg tracking-wider text-ink leading-none">CAT CAP</span>
+            <span class="font-mono text-[10px] tracking-[0.22em] text-gold-deep uppercase mt-1">Creative Studio</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 bg-lightgray/90 border border-slate-900/[0.06] rounded-full px-2 py-1.5">
+          <a href="#hero" data-nav="hero" class="nav-link px-4 py-1.5 rounded-full text-sm font-semibold text-ink bg-white shadow-sm transition-all">Hero</a>
+          <a href="#team" data-nav="team" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">Team</a>
+          <a href="#about" data-nav="about" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">About</a>
+          <a href="#community" data-nav="community" class="nav-link px-4 py-1.5 rounded-full text-sm font-medium text-ink-secondary hover:text-ink transition-all">Community</a>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="#community" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gold-tint hover:bg-gold/20 border border-gold-border text-gold-deep text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            Leave a Comment
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-lightgray border border-slate-900/10 text-ink hover:border-gold transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-900/10 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+      <a href="#hero" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-semibold text-ink bg-lightgray">Hero</a>
+      <a href="#team" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">Meet Our Team (@ehsan_king133 &amp; @btapro2)</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">About CAT CAP</a>
+      <a href="#community" class="mobile-nav-link block px-4 py-3 rounded-xl text-sm font-medium text-ink-secondary hover:bg-lightgray">Community Comments</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO SECTION – EXACT ORIGINAL ANIMATED CAT CAP GIF LOGO            -->
+  <!--    Immediately visible, zero loading masks, zero overlays or delays   -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative pt-12 pb-20 sm:pt-16 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-offwhite via-white to-lightgray overflow-hidden">
+    <!-- Subtle Architectural Grid -->
+    <div class="absolute inset-0 studio-grid-light pointer-events-none"></div>
+    <!-- Soft Warm Champagne Glow Behind Card -->
+    <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[760px] h-[380px] rounded-full bg-gold/[0.10] blur-[110px]"></div>
+
+    <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
+      <!-- Studio Pill Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-900/10 shadow-sm mb-7">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        <span class="font-mono text-xs tracking-[0.2em] uppercase text-ink-secondary font-medium">Roblox 3D Modeling &amp; Creative Design Studio</span>
+      </div>
+
+      <!-- EXACT ORIGINAL CAT CAP ANIMATED GIF LOGO (LARGE, SHARP, UNMODIFIED) -->
+      <div class="w-full max-w-4xl mx-auto mb-9">
+        <div class="logo-presentation-card rounded-3xl p-2.5 sm:p-4">
+          <img
+            src="http://googleusercontent.com/generated_animated_image/5104913792387652020"
+            alt="CAT CAP Animated Logo"
+            class="block w-full h-auto rounded-2xl select-none"
+          />
+        </div>
+      </div>
+
+      <!-- Studio Title & Tagline -->
+      <div class="space-y-4 max-w-3xl">
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-ink">
+          CAT <span class="text-gold-deep">CAP</span>
+        </h1>
+
+        <p class="font-mono text-sm sm:text-base md:text-lg tracking-[0.32em] uppercase text-gold-deep font-semibold">
+          CREATIVITY BEYOND LIMITS.
+        </p>
+
+        <p class="text-ink-secondary text-base sm:text-lg max-w-2xl mx-auto leading-relaxed pt-1">
+          An independent Roblox creative collective crafting high-precision 3D models, stylized environments, custom characters, and unforgettable interactive worlds.
+        </p>
+      </div>
+
+      <!-- Hero Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-9 w-full sm:w-auto">
+        <a href="#team" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-charcoal hover:bg-slate-800 text-white font-semibold text-sm tracking-wide shadow-[0_12px_30px_-8px_rgba(15,23,42,0.3)] transition-all">
+          <span>Meet the Creators</span>
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <a href="#community" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl bg-white hover:bg-gold-tint border border-slate-900/12 hover:border-gold text-ink font-semibold text-sm tracking-wide shadow-sm transition-all">
+          <span>Community Comments</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MEET OUR TEAM – LIVE ROBLOX 3D AVATARS                             -->
+  <!-- ===================================================================== -->
+  <section id="team" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-lightgray border-t border-slate-900/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-gold-deep font-semibold mb-3">
+            <span class="w-6 h-px bg-gold"></span>
+            <span>The Creators</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-tight">
+            Meet Our Team
+          </h2>
+        </div>
+        <p class="text-ink-secondary text-sm sm:text-base max-w-md leading-relaxed">
+          Live 3D avatar renders synced directly from Roblox for the creative minds behind CAT CAP.
+        </p>
+      </div>
+
+      <!-- 2-Column Creator Showcase Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+
+        <!-- MEMBER 1: @ehsan_king133 -->
+        <div class="reveal-up tilt-card-wrapper">
+          <article data-tilt-card class="tilt-card studio-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group">
+            <!-- Top Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-tint border border-gold-border text-gold-deep font-mono text-xs font-semibold tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                Co-Founder &amp; 3D Artist
+              </span>
+              <span id="status-ehsan_king133" class="font-mono text-xs text-ink-muted bg-lightgray border border-slate-900/[0.07] px-3 py-1 rounded-full">
+                Syncing Roblox Avatar...
+              </span>
+            </div>
+
+            <!-- 3D Avatar Presentation Stage (Bright Gallery Pedestal) -->
+            <div class="relative h-[340px] sm:h-[400px] w-full rounded-2xl bg-gradient-to-b from-[#F8F9FB] via-[#F1F3F7] to-[#E8ECF2] border border-slate-900/[0.07] flex items-center justify-center overflow-hidden mb-7">
+              <div class="absolute inset-0 studio-grid-light opacity-80"></div>
+              <div class="absolute top-0 inset-x-12 h-44 bg-gradient-to-b from-gold/15 to-transparent blur-2xl pointer-events-none"></div>
+
+              <!-- Loading Spinner -->
+              <div id="skeleton-ehsan_king133" class="flex flex-col items-center gap-3 text-ink-muted z-10">
+                <div class="w-11 h-11 rounded-full border-2 border-gold/30 border-t-gold animate-spin"></div>
+                <span class="font-mono text-xs tracking-widest uppercase">Loading 3D Avatar</span>
+              </div>
+
+              <!-- Live High-Res Roblox Full-Body Avatar -->
+              <img
+                id="avatar-ehsan_king133"
+                alt="@ehsan_king133 Roblox 3D Avatar"
+                class="hidden relative z-10 h-[92%] w-auto object-contain drop-shadow-[0_20px_24px_rgba(15,23,42,0.22)] avatar-float transition-transform duration-500 group-hover:scale-105 select-none"
+              />
+
+              <!-- 3D Floor Pedestal Ring -->
+              <div class="pedestal-ring-light absolute bottom-4 w-56 h-16 rounded-full pointer-events-none"></div>
+            </div>
+
+            <!-- Creator Details -->
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 id="displayname-ehsan_king133" class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                    ehsan_king133
+                  </h3>
+                  <p class="font-mono text-sm text-gold-deep font-semibold mt-0.5">@ehsan_king133</p>
+                </div>
+
+                <a
+                  id="profile-link-ehsan_king133"
+                  href="https://www.roblox.com/search/users?keyword=ehsan_king133"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightgray hover:bg-charcoal text-ink hover:text-white border border-slate-900/10 text-xs font-mono font-semibold uppercase tracking-wider transition-all self-start sm:self-auto"
+                >
+                  <span>Roblox Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-ink-secondary text-sm sm:text-base leading-relaxed">
+                Specializes in hard-surface &amp; stylized 3D modeling, bespoke game assets, and detailed architectural environments engineered for smooth performance and visual clarity.
+              </p>
+
+              <!-- Specialty Tags -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">3D Modeling</span>
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Environment Art</span>
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Asset Optimization</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- MEMBER 2: @btapro2 -->
+        <div class="reveal-up tilt-card-wrapper" style="transition-delay: 120ms;">
+          <article data-tilt-card class="tilt-card studio-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group">
+            <!-- Top Meta Row -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-tint border border-gold-border text-gold-deep font-mono text-xs font-semibold tracking-wider">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                Co-Founder &amp; Creative Dev
+              </span>
+              <span id="status-btapro2" class="font-mono text-xs text-ink-muted bg-lightgray border border-slate-900/[0.07] px-3 py-1 rounded-full">
+                Syncing Roblox Avatar...
+              </span>
+            </div>
+
+            <!-- 3D Avatar Presentation Stage (Bright Gallery Pedestal) -->
+            <div class="relative h-[340px] sm:h-[400px] w-full rounded-2xl bg-gradient-to-b from-[#F8F9FB] via-[#F1F3F7] to-[#E8ECF2] border border-slate-900/[0.07] flex items-center justify-center overflow-hidden mb-7">
+              <div class="absolute inset-0 studio-grid-light opacity-80"></div>
+              <div class="absolute top-0 inset-x-12 h-44 bg-gradient-to-b from-gold/15 to-transparent blur-2xl pointer-events-none"></div>
+
+              <!-- Loading Spinner -->
+              <div id="skeleton-btapro2" class="flex flex-col items-center gap-3 text-ink-muted z-10">
+                <div class="w-11 h-11 rounded-full border-2 border-gold/30 border-t-gold animate-spin"></div>
+                <span class="font-mono text-xs tracking-widest uppercase">Loading 3D Avatar</span>
+              </div>
+
+              <!-- Live High-Res Roblox Full-Body Avatar -->
+              <img
+                id="avatar-btapro2"
+                alt="@btapro2 Roblox 3D Avatar"
+                class="hidden relative z-10 h-[92%] w-auto object-contain drop-shadow-[0_20px_24px_rgba(15,23,42,0.22)] avatar-float-delayed transition-transform duration-500 group-hover:scale-105 select-none"
+              />
+
+              <!-- 3D Floor Pedestal Ring -->
+              <div class="pedestal-ring-light absolute bottom-4 w-56 h-16 rounded-full pointer-events-none"></div>
+            </div>
+
+            <!-- Creator Details -->
+            <div class="space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h3 id="displayname-btapro2" class="font-display font-bold text-2xl sm:text-3xl text-ink">
+                    btapro2
+                  </h3>
+                  <p class="font-mono text-sm text-gold-deep font-semibold mt-0.5">@btapro2</p>
+                </div>
+
+                <a
+                  id="profile-link-btapro2"
+                  href="https://www.roblox.com/search/users?keyword=btapro2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightgray hover:bg-charcoal text-ink hover:text-white border border-slate-900/10 text-xs font-mono font-semibold uppercase tracking-wider transition-all self-start sm:self-auto"
+                >
+                  <span>Roblox Profile</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 7v12h12" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="text-ink-secondary text-sm sm:text-base leading-relaxed">
+                Focuses on creative game development, character &amp; visual direction, interactive mechanics, and cohesive world experiences that elevate player immersion.
+              </p>
+
+              <!-- Specialty Tags -->
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Creative Development</span>
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">Character Design</span>
+                <span class="px-3 py-1 rounded-lg bg-lightgray border border-slate-900/[0.06] font-mono text-xs text-ink-secondary">World Direction</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. ABOUT CAT CAP – STUDIO IDENTITY & 5 CORE DISCIPLINES               -->
+  <!-- ===================================================================== -->
+  <section id="about" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-offwhite border-t border-slate-900/[0.06]">
+    <div class="max-w-7xl mx-auto">
+      <!-- Top Editorial Narrative + Contrast Charcoal Manifesto Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20">
+        <!-- Left Column -->
+        <div class="lg:col-span-7 space-y-6 reveal-up">
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-gold-deep font-semibold">
+            <span class="w-6 h-px bg-gold"></span>
+            <span>About The Studio</span>
+          </div>
+
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-tight leading-[1.12]">
+            Where Precision 3D Craft Meets Imaginative Roblox Worlds.
+          </h2>
+
+          <p class="text-ink-secondary text-base sm:text-lg leading-relaxed">
+            <strong class="text-ink font-semibold">CAT CAP</strong> is an independent Roblox creative team dedicated to pushing the visual and technical boundaries of user-generated worlds. Led by <span class="text-gold-deep font-mono font-semibold text-sm">@ehsan_king133</span> and <span class="text-gold-deep font-mono font-semibold text-sm">@btapro2</span>, we treat every 3D asset, environment, and interactive system as signature digital craftsmanship.
+          </p>
+
+          <p class="text-ink-secondary text-base leading-relaxed">
+            Rather than relying on generic templates, we build cohesive visual identities from the ground up—blending clean mesh topology, expressive lighting, custom character silhouettes, and responsive gameplay architecture.
+          </p>
+
+          <!-- Studio Highlights -->
+          <div class="grid grid-cols-3 gap-4 pt-2">
+            <div class="studio-card rounded-2xl p-4 sm:p-5">
+              <div class="font-display font-bold text-2xl sm:text-3xl text-gold-deep">100%</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mt-1">Bespoke Assets</div>
+            </div>
+            <div class="studio-card rounded-2xl p-4 sm:p-5">
+              <div class="font-display font-bold text-2xl sm:text-3xl text-ink">3D + Dev</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mt-1">Unified Pipeline</div>
+            </div>
+            <div class="studio-card rounded-2xl p-4 sm:p-5">
+              <div class="font-display font-bold text-2xl sm:text-3xl text-gold-deep">60 FPS</div>
+              <div class="font-mono text-[11px] uppercase tracking-wider text-ink-muted mt-1">Engineered Detail</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Balanced Dark Charcoal Contrast Card -->
+        <div class="lg:col-span-5 reveal-up" style="transition-delay: 120ms;">
+          <div class="rounded-3xl bg-charcoal text-white p-8 sm:p-10 shadow-[0_28px_60px_-15px_rgba(15,23,42,0.28)] border border-slate-800 relative overflow-hidden">
+            <div class="pointer-events-none absolute -bottom-20 -right-20 w-56 h-56 rounded-full bg-gold/20 blur-3xl"></div>
+
+            <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-gold-light">Studio Philosophy // 01</span>
+              <span class="font-mono text-xs text-slate-400">CAT CAP</span>
+            </div>
+
+            <blockquote class="font-display text-xl sm:text-2xl font-semibold text-white leading-snug mb-6">
+              “Great worlds aren’t merely built—they are sculpted with intention, atmosphere, and unmistakable identity.”
+            </blockquote>
+
+            <div class="space-y-3.5 text-sm text-slate-300">
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-md bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light text-xs font-mono shrink-0 mt-0.5">01</span>
+                <span>Custom mesh architecture with clean UV mapping and optimized polycounts.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-md bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light text-xs font-mono shrink-0 mt-0.5">02</span>
+                <span>Cohesive color grading, PBR surface materials, and atmospheric lighting.</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-md bg-gold/20 border border-gold/40 flex items-center justify-center text-gold-light text-xs font-mono shrink-0 mt-0.5">03</span>
+                <span>Player-first creative development built for immersion and replayability.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 Specialized Studio Disciplines Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Roblox 3D Modeling -->
+        <div class="reveal-up studio-card rounded-3xl p-7 group">
+          <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+              <line x1="12" y1="22.08" x2="12" y2="12" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">01 // MESH CRAFT</div>
+          <h3 class="font-display font-bold text-xl text-ink mb-2.5">Roblox 3D Modeling</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            Custom hard-surface props, vehicles, weapons, and architectural structures sculpted with clean topology and studio-grade surface detail.
+          </p>
+        </div>
+
+        <!-- 2. Game Asset Design -->
+        <div class="reveal-up studio-card rounded-3xl p-7 group" style="transition-delay: 70ms;">
+          <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">02 // PRODUCTION KITS</div>
+          <h3 class="font-display font-bold text-xl text-ink mb-2.5">Game Asset Design</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            Modular asset packs, interactive items, and PBR-textured collectibles engineered for seamless integration into live Roblox experiences.
+          </p>
+        </div>
+
+        <!-- 3. Character and Environment Design -->
+        <div class="reveal-up studio-card rounded-3xl p-7 group" style="transition-delay: 140ms;">
+          <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="7" r="4" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.5 21a6.5 6.5 0 0113 0" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">03 // WORLDS &amp; AVATARS</div>
+          <h3 class="font-display font-bold text-xl text-ink mb-2.5">Character &amp; Environment Design</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            Distinctive character silhouettes, accessories, and atmospheric maps with rich lighting, depth, and visual storytelling in every scene.
+          </p>
+        </div>
+
+        <!-- 4. Creative Game Development -->
+        <div class="reveal-up studio-card rounded-3xl p-7 group" style="transition-delay: 200ms;">
+          <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep mb-5 group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">04 // INTERACTIVE SYSTEMS</div>
+          <h3 class="font-display font-bold text-xl text-ink mb-2.5">Creative Game Development</h3>
+          <p class="text-ink-secondary text-sm leading-relaxed">
+            Polished gameplay loops, responsive UI/UX interfaces, and interactive mechanics that bring 3D worlds to vibrant, playable life.
+          </p>
+        </div>
+
+        <!-- 5. Building Unique Visual Experiences (Wide Feature Card) -->
+        <div class="reveal-up studio-card rounded-3xl p-7 sm:p-8 md:col-span-2 flex flex-col justify-between bg-gradient-to-br from-white via-white to-gold-tint/50 border-gold-border" style="transition-delay: 260ms;">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep bg-gold-tint border border-gold-border px-3 py-1 rounded-full">
+                Signature Focus
+              </span>
+            </div>
+            <div class="font-mono text-xs text-gold-deep font-semibold mb-1.5">05 // ART DIRECTION</div>
+            <h3 class="font-display font-bold text-2xl text-ink mb-2.5">Building Unique Visual Experiences</h3>
+            <p class="text-ink-secondary text-sm sm:text-base leading-relaxed max-w-2xl">
+              From stylized golden-hour skylines to sleek architectural hubs, CAT CAP unifies modeling, lighting, motion, and sound into unmistakable Roblox destinations that stand apart from the crowd.
+            </p>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-900/[0.08] flex flex-wrap items-center justify-between gap-4">
+            <span class="font-mono text-xs text-ink-muted">CAT CAP PIPELINE // CONCEPT → 3D → LIVE EXPERIENCE</span>
+            <a href="#community" class="font-mono text-xs font-semibold text-gold-deep hover:underline">Join the Discussion ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. COMMUNITY COMMENTS SECTION – PERSISTENT LOCALSTORAGE GUESTBOOK     -->
+  <!-- ===================================================================== -->
+  <section id="community" class="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-lightgray border-t border-slate-900/[0.06]">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.24em] text-gold-deep font-semibold mb-3">
+            <span class="w-6 h-px bg-gold"></span>
+            <span>Studio Guestbook</span>
+          </div>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl text-ink tracking-tight">
+            Community Comments
+          </h2>
+        </div>
+
+        <!-- Honest Storage Transparency Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white border border-slate-900/[0.08] shadow-sm self-start md:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-mono text-xs text-ink-secondary">
+            Saved locally in your browser via <strong class="text-ink font-semibold">LocalStorage</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left Column: Comment Submission Form -->
+        <div class="lg:col-span-5 reveal-up">
+          <div class="studio-card rounded-3xl p-6 sm:p-8">
+            <h3 class="font-display font-bold text-xl text-ink mb-1.5">Leave a Note for CAT CAP</h3>
+            <p class="text-ink-secondary text-sm mb-6">
+              Share feedback on our 3D models, say hello to <span class="font-mono text-xs text-gold-deep font-semibold">@ehsan_king133</span> &amp; <span class="font-mono text-xs text-gold-deep font-semibold">@btapro2</span>, or drop a creative idea.
+            </p>
+
+            <form id="comment-form" class="space-y-4" novalidate>
+              <!-- Username Input -->
+              <div>
+                <label for="comment-username" class="block font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-2">
+                  Username / Roblox Handle <span class="text-gold-deep">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="comment-username"
+                  name="username"
+                  maxlength="32"
+                  required
+                  placeholder="e.g. @BuilderPro99"
+                  class="w-full px-4 py-3 rounded-xl bg-offwhite border border-slate-900/12 text-ink placeholder-ink-muted text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                />
+              </div>
+
+              <!-- Optional Role / Tag Input -->
+              <div>
+                <label for="comment-tag" class="block font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-2">
+                  Role or Topic <span class="text-ink-muted font-normal">(Optional)</span>
+                </label>
+                <select
+                  id="comment-tag"
+                  name="tag"
+                  class="w-full px-4 py-3 rounded-xl bg-offwhite border border-slate-900/12 text-ink text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                >
+                  <option value="Community Member">Community Member</option>
+                  <option value="Roblox Developer">Roblox Developer</option>
+                  <option value="3D Artist / Modeler">3D Artist / Modeler</option>
+                  <option value="Studio Supporter">Studio Supporter</option>
+                </select>
+              </div>
+
+              <!-- Comment Message Textarea -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label for="comment-message" class="block font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                    Your Comment <span class="text-gold-deep">*</span>
+                  </label>
+                  <span id="char-counter" class="font-mono text-[11px] text-ink-muted">0 / 400</span>
+                </div>
+                <textarea
+                  id="comment-message"
+                  name="message"
+                  rows="4"
+                  maxlength="400"
+                  required
+                  placeholder="Write your message for the CAT CAP team..."
+                  class="w-full px-4 py-3 rounded-xl bg-offwhite border border-slate-900/12 text-ink placeholder-ink-muted text-sm focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Inline Form Feedback Banner -->
+              <div id="form-feedback" class="hidden rounded-xl px-4 py-3 text-xs font-medium"></div>
+
+              <!-- Submit Button -->
+              <button
+                type="submit"
+                class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-charcoal hover:bg-slate-800 text-white font-semibold text-sm tracking-wide shadow-md transition-all cursor-pointer"
+              >
+                <span>Post Comment</span>
+                <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Storage Note -->
+            <p class="mt-4 text-[12px] text-ink-muted leading-relaxed border-t border-slate-900/[0.07] pt-4">
+              Your comments are persisted directly in your browser's <code class="font-mono text-[11px] bg-lightgray px-1.5 py-0.5 rounded text-ink">localStorage</code> so they remain visible after page refreshes and across sessions on this device.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Newest-First Comments Feed -->
+        <div class="lg:col-span-7 space-y-5 reveal-up" style="transition-delay: 120ms;">
+          <!-- Feed Header Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-900/[0.08] rounded-2xl px-5 py-3.5 shadow-sm">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display font-bold text-base text-ink">Recent Comments</span>
+              <span id="comment-count-badge" class="px-2.5 py-0.5 rounded-full bg-gold-tint border border-gold-border font-mono text-xs font-semibold text-gold-deep">
+                0
+              </span>
+            </div>
+            <span class="font-mono text-xs text-ink-muted">Sorted: Newest First</span>
+          </div>
+
+          <!-- Dynamic Comments List Container -->
+          <div id="comments-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. FOOTER WITH BALANCED DARK CHARCOAL CONTRAST & CAT CAP BRANDING     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal text-white border-t border-slate-800 py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <!-- Brand Identity -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <div class="w-11 h-11 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light font-display font-bold text-lg">
+          CC
+        </div>
+        <div>
+          <div class="font-display font-bold text-xl tracking-wider text-white">CAT CAP</div>
+          <div class="font-mono text-xs tracking-[0.22em] text-gold-light uppercase mt-0.5">Creativity Beyond Limits.</div>
+        </div>
+      </div>
+
+      <!-- Footer Quick Links -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-300">
+        <a href="#hero" class="hover:text-gold-light transition-colors">Hero</a>
+        <a href="#team" class="hover:text-gold-light transition-colors">Team</a>
+        <a href="#about" class="hover:text-gold-light transition-colors">About</a>
+        <a href="#community" class="hover:text-gold-light transition-colors">Community</a>
+      </div>
+
+      <!-- Copyright & Creator Handles -->
+      <div class="text-center md:text-right space-y-1">
+        <p class="font-mono text-xs text-slate-300">
+          Created by <span class="text-gold-light">@ehsan_king133</span> &amp; <span class="text-gold-light">@btapro2</span>
+        </p>
+        <p class="text-xs text-slate-400">
+          &copy; <span id="footer-year"></span> CAT CAP Studio. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LIVE ROBLOX AVATARS, PERSISTENT COMMENTS & UI MOTION      -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Set current year in footer
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // -------------------------------------------------------------------
+      // 1. LIVE ROBLOX AVATAR & PROFILE FETCHER (@ehsan_king133 & @btapro2)
+      // -------------------------------------------------------------------
+      const TARGET_USERS = ['ehsan_king133', 'btapro2'];
+
+      async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 8000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const response = await fetch(url, { ...options, signal: controller.signal });
+          clearTimeout(timer);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return await response.json();
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      }
+
+      async function resolveRobloxUsers(usernames) {
+        const payload = JSON.stringify({
+          usernames: usernames,
+          excludeBannedUsers: false
+        });
+
+        const endpoints = [
+          {
+            url: 'https://users.roproxy.com/v1/usernames/users',
+            options: {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: payload
+            }
+          },
+          {
+            url: 'https://users.roblox.com/v1/usernames/users',
+            options: {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: payload
+            }
+          }
+        ];
+
+        for (const ep of endpoints) {
+          try {
+            const data = await fetchJsonWithTimeout(ep.url, ep.options);
+            if (data && Array.isArray(data.data) && data.data.length > 0) {
+              return data.data;
+            }
+          } catch (_) {
+            // Try next endpoint
+          }
+        }
+
+        const resolved = [];
+        for (const name of usernames) {
+          try {
+            const searchData = await fetchJsonWithTimeout(
+              `https://users.roproxy.com/v1/users/search?keyword=${encodeURIComponent(name)}&limit=10`
+            );
+            if (searchData && Array.isArray(searchData.data)) {
+              const exact = searchData.data.find(
+                (u) => u.name && u.name.toLowerCase() === name.toLowerCase()
+              );
+              if (exact) resolved.push(exact);
+            }
+          } catch (_) {
+            // Continue
+          }
+        }
+        return resolved;
+      }
+
+      async function fetchAvatarThumbnails(userIds) {
+        const idsParam = userIds.join(',');
+        const thumbEndpoints = [
+          `https://thumbnails.roproxy.com/v1/users/avatar?userIds=${idsParam}&size=720x720&format=Png&isCircular=false`,
+          `https://thumbnails.roblox.com/v1/users/avatar?userIds=${idsParam}&size=720x720&format=Png&isCircular=false`
+        ];
+
+        for (const url of thumbEndpoints) {
+          try {
+            const res = await fetchJsonWithTimeout(url);
+            if (res && Array.isArray(res.data) && res.data.length > 0) {
+              return res.data;
+            }
+          } catch (_) {
+            // Try next mirror
+          }
+        }
+        return [];
+      }
+
+      async function loadTeamAvatars() {
+        try {
+          const users = await resolveRobloxUsers(TARGET_USERS);
+          const userMap = {};
+          users.forEach((u) => {
+            if (u && u.name) {
+              userMap[u.name.toLowerCase()] = u;
+            }
+          });
+
+          const validIds = Object.values(userMap).map((u) => u.id).filter(Boolean);
+          let thumbMap = {};
+
+          if (validIds.length > 0) {
+            const thumbs = await fetchAvatarThumbnails(validIds);
+            thumbs.forEach((t) => {
+              if (t && t.targetId && t.imageUrl) {
+                thumbMap[t.targetId] = t.imageUrl;
+              }
+            });
+          }
+
+          TARGET_USERS.forEach((username) => {
+            const key = username.toLowerCase();
+            const userObj = userMap[key];
+            const imgEl = document.getElementById(`avatar-${username}`);
+            const skeletonEl = document.getElementById(`skeleton-${username}`);
+            const statusEl = document.getElementById(`status-${username}`);
+            const displayEl = document.getElementById(`displayname-${username}`);
+            const profileLinkEl = document.getElementById(`profile-link-${username}`);
+
+            if (userObj) {
+              if (displayEl && userObj.displayName) {
+                displayEl.textContent = userObj.displayName;
+              }
+              if (profileLinkEl && userObj.id) {
+                profileLinkEl.href = `https://www.roblox.com/users/${userObj.id}/profile`;
+              }
+              if (statusEl && userObj.id) {
+                statusEl.textContent = `ID // ${userObj.id}`;
+                statusEl.classList.add('text-gold-deep', 'font-semibold');
+              }
+
+              const avatarUrl =
+                thumbMap[userObj.id] ||
+                `https://www.roblox.com/avatar-thumbnail/image?userId=${userObj.id}&width=720&height=720&format=png`;
+
+              if (imgEl) {
+                imgEl.onload = () => {
+                  if (skeletonEl) skeletonEl.classList.add('hidden');
+                  imgEl.classList.remove('hidden');
+                };
+                imgEl.onerror = () => {
+                  if (skeletonEl) {
+                    skeletonEl.innerHTML = `<span class="font-mono text-xs text-gold-deep">@${username}</span>`;
+                  }
+                };
+                imgEl.src = avatarUrl;
+              }
+            } else {
+              if (statusEl) statusEl.textContent = 'Verified Creator';
+              if (skeletonEl) {
+                skeletonEl.innerHTML = `
+                  <div class="text-center px-4">
+                    <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gold-tint border border-gold-border flex items-center justify-center text-gold-deep font-display font-bold text-xl">
+                      ${username.slice(0, 2).toUpperCase()}
+                    </div>
+                    <span class="font-mono text-xs text-ink-secondary">@${username}</span>
+                  </div>
+                `;
+              }
+            }
+          });
+        } catch (error) {
+          console.error('Avatar sync notice:', error);
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // 2. PERSISTENT COMMUNITY COMMENTS (LOCALSTORAGE)
+      // -------------------------------------------------------------------
+      const STORAGE_KEY = 'catcap_community_comments_v1';
+
+      const SEED_COMMENTS = [
+        {
+          id: 'seed-ehsan-welcome',
+          username: '@ehsan_king133',
+          tag: 'CAT CAP Co-Founder',
+          message: 'Welcome to the official CAT CAP studio hub! Drop your thoughts on our 3D modeling work or suggest what kind of Roblox environment we should sculpt next.',
+          createdAt: '2026-12-07T14:30:00.000Z',
+          isSeed: true
+        },
+        {
+          id: 'seed-btapro2-welcome',
+          username: '@btapro2',
+          tag: 'CAT CAP Co-Founder',
+          message: 'Excited to share our creative vision with the Roblox community. Every comment posted here is saved in your browser so you can revisit anytime.',
+          createdAt: '2026-12-07T12:15:00.000Z',
+          isSeed: true
+        }
+      ];
+
+      function readStoredComments() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_COMMENTS));
+            return [...SEED_COMMENTS];
+          }
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [...SEED_COMMENTS];
+        } catch (_) {
+          return [...SEED_COMMENTS];
+        }
+      }
+
+      function saveStoredComments(comments) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(comments));
+        } catch (err) {
+          console.error('Unable to persist comment to localStorage:', err);
+        }
+      }
+
+      function formatCommentDate(isoString) {
+        try {
+          const date = new Date(isoString);
+          return date.toLocaleDateString(undefined, {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+          });
+        } catch (_) {
+          return 'Recently';
+        }
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      function renderComments() {
+        const listEl = document.getElementById('comments-list');
+        const countBadge = document.getElementById('comment-count-badge');
+        if (!listEl) return;
+
+        const comments = readStoredComments().sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+
+        if (countBadge) {
+          countBadge.textContent = String(comments.length);
+        }
+
+        if (comments.length === 0) {
+          listEl.innerHTML = `
+            <div class="studio-card rounded-3xl p-10 text-center">
+              <p class="font-display font-bold text-lg text-ink mb-1">No comments yet</p>
+              <p class="text-sm text-ink-secondary">Be the first to leave a message for CAT CAP!</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = comments
+          .map((item) => {
+            const safeUser = escapeHtml(item.username || 'Anonymous');
+            const safeTag = escapeHtml(item.tag || 'Community Member');
+            const safeMsg = escapeHtml(item.message || '');
+            const initials = safeUser.replace(/^@/, '').slice(0, 2).toUpperCase() || 'CC';
+            const isFounder = item.isSeed === true;
+
+            return `
+              <article class="studio-card rounded-2xl p-5 sm:p-6 transition-all">
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl ${
+                      isFounder
+                        ? 'bg-charcoal text-gold-light border border-slate-700'
+                        : 'bg-gold-tint text-gold-deep border border-gold-border'
+                    } flex items-center justify-center font-display font-bold text-sm shrink-0">
+                      ${initials}
+                    </div>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-display font-bold text-base text-ink">${safeUser}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium ${
+                          isFounder
+                            ? 'bg-charcoal text-gold-light'
+                            : 'bg-lightgray text-ink-secondary border border-slate-900/[0.06]'
+                        }">
+                          ${safeTag}
+                        </span>
+                      </div>
+                      <time class="block font-mono text-[11px] text-ink-muted mt-0.5">
+                        ${formatCommentDate(item.createdAt)}
+                      </time>
+                    </div>
+                  </div>
+
+                  ${
+                    !isFounder
+                      ? `<button
+                          type="button"
+                          data-delete-id="${escapeHtml(item.id)}"
+                          title="Delete your comment"
+                          class="delete-comment-btn px-2.5 py-1 rounded-lg text-xs font-mono text-ink-muted hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
+                        >
+                          Remove
+                        </button>`
+                      : ''
+                  }
+                </div>
+
+                <p class="text-ink-secondary text-sm sm:text-base leading-relaxed whitespace-pre-line pl-0 sm:pl-13">
+                  ${safeMsg}
+                </p>
+              </article>
+            `;
+          })
+          .join('');
+
+        // Bind delete handlers for user-created comments
+        listEl.querySelectorAll('.delete-comment-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idToDelete = btn.getAttribute('data-delete-id');
+            const updated = readStoredComments().filter((c) => c.id !== idToDelete);
+            saveStoredComments(updated);
+            renderComments();
+          });
+        });
+      }
+
+      function initCommentForm() {
+        const form = document.getElementById('comment-form');
+        const usernameInput = document.getElementById('comment-username');
+        const tagSelect = document.getElementById('comment-tag');
+        const messageInput = document.getElementById('comment-message');
+        const charCounter = document.getElementById('char-counter');
+        const feedbackEl = document.getElementById('form-feedback');
+
+        if (!form || !usernameInput || !messageInput) return;
+
+        messageInput.addEventListener('input', () => {
+          if (charCounter) {
+            charCounter.textContent = `${messageInput.value.length} / 400`;
+          }
+        });
+
+        function showFeedback(text, isError) {
+          if (!feedbackEl) return;
+          feedbackEl.textContent = text;
+          feedbackEl.classList.remove(
+            'hidden',
+            'bg-red-50',
+            'text-red-700',
+            'border-red-200',
+            'bg-emerald-50',
+            'text-emerald-800',
+            'border-emerald-200'
+          );
+          if (isError) {
+            feedbackEl.classList.add('bg-red-50', 'text-red-700', 'border', 'border-red-200');
+          } else {
+            feedbackEl.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
+          }
+        }
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const rawUser = usernameInput.value.trim();
+          const rawMsg = messageInput.value.trim();
+          const selectedTag = tagSelect ? tagSelect.value : 'Community Member';
+
+          if (!rawUser) {
+            showFeedback('Please enter your username or Roblox handle before posting.', true);
+            usernameInput.focus();
+            return;
+          }
+
+          if (!rawMsg) {
+            showFeedback('Please write a comment message before submitting.', true);
+            messageInput.focus();
+            return;
+          }
+
+          const formattedUser = rawUser.startsWith('@') ? rawUser : `@${rawUser}`;
+          const newComment = {
+            id: `user-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            username: formattedUser,
+            tag: selectedTag,
+            message: rawMsg,
+            createdAt: new Date().toISOString(),
+            isSeed: false
+          };
+
+          const current = readStoredComments();
+          current.unshift(newComment);
+          saveStoredComments(current);
+          renderComments();
+
+          messageInput.value = '';
+          if (charCounter) charCounter.textContent = '0 / 400';
+          showFeedback('Comment posted and saved to your browser LocalStorage!', false);
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 3. INTERACTIVE 3D TILT EFFECT FOR CREATOR CARDS
+      // -------------------------------------------------------------------
+      function initTiltCards() {
+        const cards = document.querySelectorAll('[data-tilt-card]');
+        cards.forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            if (window.innerWidth < 1024) return;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -4;
+            const rotateY = ((x - centerX) / centerX) * 4;
+
+            card.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+          });
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 4. SCROLL REVEAL & NAVIGATION ACTIVE TRACKING
+      // -------------------------------------------------------------------
+      function initScrollAndNav() {
+        const revealEls = document.querySelectorAll('.reveal-up');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            const scrollY = window.scrollY;
+            let currentId = 'hero';
+            sections.forEach((sec) => {
+              const top = sec.offsetTop - 160;
+              if (scrollY >= top) {
+                currentId = sec.getAttribute('id');
+              }
+            });
+
+            navLinks.forEach((link) => {
+              const target = link.getAttribute('data-nav');
+              if (target === currentId) {
+                link.classList.add('text-ink', 'font-semibold', 'bg-white', 'shadow-sm');
+                link.classList.remove('text-ink-secondary', 'font-medium');
+              } else {
+                link.classList.remove('text-ink', 'font-semibold', 'bg-white', 'shadow-sm');
+                link.classList.add('text-ink-secondary', 'font-medium');
+              }
+            });
+          },
+          { passive: true }
+        );
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (mobileBtn && mobileMenu) {
+          mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+          });
+
+          mobileLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileMenu.classList.add('hidden');
+              iconOpen.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            });
+          });
+        }
+      }
+
+      // Initialize everything on DOM ready
+      window.addEventListener('DOMContentLoaded', () => {
+        initScrollAndNav();
+        initTiltCards();
+        loadTeamAvatars();
+        renderComments();
+        initCommentForm();
+      });
+    })();
+  </script>
+</body>
+</html>
